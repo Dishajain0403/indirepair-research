@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndiRepair – SEO & CRO Strategy Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap');
+
+  :root {
+    --ink: #1a1a2e;
+    --ink2: #3d3d5c;
+    --ink3: #6b6b8a;
+    --surface: #f7f6ff;
+    --card: #ffffff;
+    --border: #e4e2f5;
+    --accent: #5b3ff8;
+    --accent2: #7c5cfc;
+    --teal: #00b8a9;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --green: #10b981;
+    --orange: #f97316;
+    --purple-light: #ede9fe;
+    --teal-light: #d1faf7;
+    --amber-light: #fef3c7;
+    --rose-light: #ffe4e6;
+    --green-light: #d1fae5;
+    --orange-light: #ffedd5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 50%, #1a1a2e 100%);
+    color: white;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(91,63,248,0.35) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,184,169,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(91,63,248,0.3);
+    border: 1px solid rgba(91,63,248,0.5);
+    color: #c4b5fd;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover h1 span { color: #7c5cfc; }
+  .cover p { color: rgba(255,255,255,0.65); font-size: 14px; position: relative; z-index: 1; }
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+  .cover-meta-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.45); }
+  .cover-meta-item .val { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); margin-top: 2px; }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* TOC */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+  .toc h2 { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 16px; letter-spacing: 0.5px; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink2);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+  }
+  .toc-item:hover { color: var(--accent); }
+  .toc-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--purple-light);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* SECTION */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .section-header .sec-num {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  /* DIAGNOSTIC BOXES */
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .diag-box {
+    border-radius: 12px;
+    padding: 16px 18px;
+    border-left: 3px solid;
+  }
+  .diag-box.bad { background: var(--rose-light); border-color: var(--rose); }
+  .diag-box.good { background: var(--green-light); border-color: var(--green); }
+  .diag-box.warn { background: var(--amber-light); border-color: var(--amber); }
+  .diag-box h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+  .diag-box.bad h4 { color: var(--rose); }
+  .diag-box.good h4 { color: var(--green); }
+  .diag-box.warn h4 { color: var(--amber); }
+  .diag-box ul { padding-left: 14px; font-size: 13px; color: var(--ink2); }
+  .diag-box ul li { margin-bottom: 4px; }
+
+  /* INTENT TABLE */
+  .intent-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  .intent-table th {
+    background: var(--ink);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+  .intent-table th:first-child { border-radius: 8px 0 0 8px; }
+  .intent-table th:last-child { border-radius: 0 8px 8px 0; }
+  .intent-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--ink2); vertical-align: top; }
+  .intent-table tr:last-child td { border-bottom: none; }
+  .intent-table tr:nth-child(even) td { background: var(--surface); }
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .tag.info { background: #dbeafe; color: #1d4ed8; }
+  .tag.trans { background: var(--green-light); color: #065f46; }
+  .tag.nav { background: var(--purple-light); color: #5b21b6; }
+
+  /* STRATEGY CARDS */
+  .strat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .strat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .strat-card .icon { font-size: 22px; margin-bottom: 8px; }
+  .strat-card h4 { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .strat-card p { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+  /* CTA EXAMPLES */
+  .cta-list { list-style: none; padding: 0; }
+  .cta-item {
+    background: linear-gradient(135deg, var(--purple-light), rgba(255,255,255,0.8));
+    border: 1px solid rgba(91,63,248,0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .cta-item .cta-where {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--accent);
+    background: white;
+    border: 1px solid rgba(91,63,248,0.2);
+    padding: 2px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* BLOG TEMPLATE */
+  .blog-template {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .bt-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+  }
+  .bt-row:last-child { border-bottom: none; }
+  .bt-label {
+    width: 130px;
+    flex-shrink: 0;
+    background: var(--ink);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .bt-content {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--ink2);
+    flex: 1;
+  }
+  .bt-content strong { color: var(--ink); }
+  .bt-highlight {
+    background: linear-gradient(90deg, var(--purple-light), transparent);
+  }
+
+  /* ANCHOR TEXT */
+  .anchor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  .anchor-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .anchor-card h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--ink3); margin-bottom: 8px; }
+  .anchor-card .anchor-example {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: underline;
+    cursor: default;
+    line-height: 1.8;
+  }
+
+  /* PILLAR CLUSTER */
+  .pillar-box {
+    background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+    color: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 16px 0;
+  }
+  .pillar-box h4 { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; color: #c4b5fd; margin-bottom: 12px; }
+  .pillar-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+  .pillar-center {
+    background: rgba(91,63,248,0.4);
+    border: 1px solid rgba(91,63,248,0.6);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e9d5ff;
+    white-space: nowrap;
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .pillar-clusters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pillar-cluster-tag {
+    background: rgba(0,184,169,0.15);
+    border: 1px solid rgba(0,184,169,0.3);
+    color: #6ee7e1;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  /* FUNNEL */
+  .funnel { margin: 16px 0; }
+  .funnel-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .funnel-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 38px;
+    width: 2px;
+    height: 20px;
+    background: var(--border);
+  }
+  .funnel-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .funnel-step.s1 .funnel-num { background: var(--purple-light); color: var(--accent); }
+  .funnel-step.s2 .funnel-num { background: var(--teal-light); color: #0d9488; }
+  .funnel-step.s3 .funnel-num { background: var(--amber-light); color: #b45309; }
+  .funnel-step.s4 .funnel-num { background: var(--green-light); color: #065f46; }
+  .funnel-body { padding-top: 6px; padding-bottom: 20px; }
+  .funnel-body h4 { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; color: var(--ink); }
+  .funnel-body p { font-size: 13px; color: var(--ink3); line-height: 1.5; margin-top: 3px; }
+
+  /* METRICS */
+  .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .metric-card .metric-icon { font-size: 18px; margin-bottom: 6px; }
+  .metric-card h4 { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .metric-card p { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+
+  /* ROADMAP */
+  .roadmap { margin: 16px 0; }
+  .week-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .week-header {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .week-header h3 { font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 700; color: white; }
+  .week-header .week-focus { font-size: 11px; color: rgba(255,255,255,0.7); font-weight: 500; }
+  .week-card.w1 .week-header { background: #4f46e5; }
+  .week-card.w2 .week-header { background: #0d9488; }
+  .week-card.w3 .week-header { background: #b45309; }
+  .week-card.w4 .week-header { background: #065f46; }
+  .week-tasks { padding: 14px 18px; background: white; }
+  .week-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink2);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--surface);
+  }
+  .week-task:last-child { border-bottom: none; }
+  .week-task .priority {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .priority.high { background: var(--rose-light); color: var(--rose); }
+  .priority.med { background: var(--amber-light); color: #b45309; }
+
+  /* SERVICE PAGE AUDIT */
+  .audit-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .audit-row:last-child { border-bottom: none; }
+  .audit-icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .audit-icon.fix { background: var(--rose-light); }
+  .audit-icon.add { background: var(--green-light); }
+  .audit-icon.improve { background: var(--amber-light); }
+  .audit-body h4 { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .audit-body p { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+  /* INTERNAL LINK */
+  .link-rule {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--ink2);
+    border-left: 3px solid var(--accent);
+  }
+  .link-rule strong { color: var(--ink); }
+
+  /* MISC */
+  .callout {
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .callout.tip { background: var(--teal-light); border: 1px solid rgba(0,184,169,0.25); color: #0d4f4a; }
+  .callout.warning { background: var(--amber-light); border: 1px solid rgba(245,158,11,0.3); color: #78350f; }
+  .callout.info { background: var(--purple-light); border: 1px solid rgba(91,63,248,0.2); color: #3730a3; }
+  .callout .icon { font-size: 16px; flex-shrink: 0; }
+  .callout strong { display: block; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+
+  h3 { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; color: var(--ink); margin: 20px 0 10px; }
+  p { margin-bottom: 10px; color: var(--ink2); }
+  p:last-child { margin-bottom: 0; }
+  ul { padding-left: 18px; color: var(--ink2); font-size: 13px; line-height: 1.8; }
+  code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .footer {
+    text-align: center;
+    padding: 30px 0 50px;
+    font-size: 12px;
+    color: var(--ink3);
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="container">
+    <div class="cover-badge">SEO + CRO Audit Report</div>
+    <h1>IndiRepair: Blog → <span>Lead</span><br>Conversion Strategy</h1>
+    <p>A comprehensive analysis and action plan to convert blog traffic into repair service bookings</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Website</div>
+        <div class="val">indirepair.in</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Business</div>
+        <div class="val">Laptop Repair, Mumbai</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Target Market</div>
+        <div class="val">India (Mumbai primary)</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Report Date</div>
+        <div class="val">April 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+  <h2>📋 TABLE OF CONTENTS</h2>
+  <div class="toc-grid">
+    <a class="toc-item" href="#s1"><span class="toc-num">1</span> Website Analysis & Gaps</a>
+    <a class="toc-item" href="#s2"><span class="toc-num">2</span> Search Intent Gap Analysis</a>
+    <a class="toc-item" href="#s3"><span class="toc-num">3</span> Blog → Service Conversion Strategy</a>
+    <a class="toc-item" href="#s4"><span class="toc-num">4</span> High-Converting Blog Structure</a>
+    <a class="toc-item" href="#s5"><span class="toc-num">5</span> Service Page Optimization</a>
+    <a class="toc-item" href="#s6"><span class="toc-num">6</span> Internal Linking System</a>
+    <a class="toc-item" href="#s7"><span class="toc-num">7</span> Conversion Funnel Strategy</a>
+    <a class="toc-item" href="#s8"><span class="toc-num">8</span> Metrics & Tracking</a>
+    <a class="toc-item" href="#s9"><span class="toc-num">9</span> 30-Day Execution Roadmap</a>
+  </div>
+</div>
+
+<!-- S1: WEBSITE ANALYSIS -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ede9fe;">🔍</div>
+    <div>
+      <div class="sec-num">Section 01</div>
+      <h2>Website Analysis & Gap Identification</h2>
+    </div>
+  </div>
+
+  <p>After crawling indirepair.in — homepage, blog listing, service pages, and a sample blog post — here is the current state of the site and the key reasons blog traffic isn't converting to service leads.</p>
+
+  <div class="diag-grid">
+    <div class="diag-box good">
+      <h4>✅ What's Working</h4>
+      <ul>
+        <li>Blog targets commercial-intent queries (e.g., "Asus TUF screen replacement cost")</li>
+        <li>Consistent publishing cadence — 15+ posts visible</li>
+        <li>Brand-level pages (HP, Dell, Lenovo, Asus) show good topical depth</li>
+        <li>Service page has a visible price table — strong trust signal</li>
+        <li>1-Day Repair USP is differentiated and repeated</li>
+        <li>Pick & Drop feature — huge for Mumbai users, keep surfacing it</li>
+      </ul>
+    </div>
+    <div class="diag-box bad">
+      <h4>🚨 Critical Problems</h4>
+      <ul>
+        <li>Blog posts have <strong>zero CTAs</strong> inside the body content</li>
+        <li>No internal links from blogs to service pages</li>
+        <li>Blog reader exits after getting price info — no next step offered</li>
+        <li>Service pages lack reviews / social proof beyond a tagline</li>
+        <li>Service pages have no urgency or scarcity signals</li>
+        <li>No "sticky" booking widget or floating call button on mobile</li>
+        <li>Blog posts don't have a "When to get professional help" section</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diag-grid">
+    <div class="diag-box warn">
+      <h4>⚠️ UX Issues</h4>
+      <ul>
+        <li>Mobile nav is heavy — Services dropdown is hard to tap</li>
+        <li>Contact form is buried in a popup — not immediately visible</li>
+        <li>Blog sidebar is missing (or minimal) — lost real estate for service promos</li>
+        <li>No WhatsApp button / chat widget (critical for Indian users)</li>
+        <li>No "How It Works" step flow on service pages</li>
+      </ul>
+    </div>
+    <div class="diag-box warn">
+      <h4>⚠️ SEO Gaps</h4>
+      <ul>
+        <li>Service pages are thin — limited content beyond a form and price table</li>
+        <li>Missing schema markup: LocalBusiness, FAQPage, Service</li>
+        <li>No "Laptop repair near me + area" pages (Andheri, Bandra, Thane etc.)</li>
+        <li>Blog posts could earn featured snippets but aren't structured for them</li>
+        <li>Service pages missing E-E-A-T signals (certifications, years in business)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <span class="icon">💡</span>
+    <div><strong>Root Cause</strong> The blog is functioning as a research destination, not a conversion funnel. Users read the price information they wanted and leave — because there's no CTA, no bridge content, and no emotional hook that makes booking feel like the natural next step.</div>
+  </div>
+</div>
+
+<!-- S2: INTENT GAP -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-icon" style="background:#d1faf7;">🎯</div>
+    <div>
+      <div class="sec-num">Section 02</div>
+      <h2>Search Intent Gap Analysis</h2>
+    </div>
+  </div>
+
+  <p>The fundamental problem: blog visitors arrive in <strong>informational mode</strong> (just researching), but service pages speak in <strong>transactional mode</strong> (ready to book). Bridging this gap requires content that nudges users from "I want to know" to "I want to act."</p>
+
+  <table class="intent-table">
+    <thead>
+      <tr>
+        <th>Query Example</th>
+        <th>Intent</th>
+        <th>User Mindset</th>
+        <th>Bridge Strategy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>"Asus TUF screen replacement cost"</td>
+        <td><span class="tag info">Informational</span></td>
+        <td>Just researching prices before deciding</td>
+        <td>Show price + say "Our price is ₹4,000. Book now, pay later"</td>
+      </tr>
+      <tr>
+        <td>"Laptop screen flickering fix"</td>
+        <td><span class="tag info">Informational</span></td>
+        <td>Trying to fix it themselves first</td>
+        <td>Give DIY steps, then add "If this doesn't work, we fix it in 1 day"</td>
+      </tr>
+      <tr>
+        <td>"Laptop battery draining fast"</td>
+        <td><span class="tag info">Informational</span></td>
+        <td>Diagnosis mode — is this serious?</td>
+        <td>Explain when battery replacement is the only fix (after 300 cycles, etc.)</td>
+      </tr>
+      <tr>
+        <td>"Laptop screen replacement near me"</td>
+        <td><span class="tag trans">Transactional</span></td>
+        <td>Ready to book — looking for a shop</td>
+        <td>Service page should have social proof + booking form immediately</td>
+      </tr>
+      <tr>
+        <td>"IndiRepair reviews"</td>
+        <td><span class="tag nav">Navigational</span></td>
+        <td>Validating — has heard of you</td>
+        <td>Need a testimonial/review page or Google review embeddings</td>
+      </tr>
+      <tr>
+        <td>"Laptop repair cost Mumbai"</td>
+        <td><span class="tag trans">Transactional</span></td>
+        <td>Comparing shops — price sensitive</td>
+        <td>Cost comparison page + transparency of pricing builds trust</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>The 3-Stage Intent Bridge Model</h3>
+  <div class="strat-grid">
+    <div class="strat-card">
+      <div class="icon">🔎</div>
+      <h4>Stage 1: Awareness</h4>
+      <p>User reads your "Asus TUF screen cost" blog. Give them what they came for. Don't push too hard yet. End with: <em>"Need a quote? Get exact pricing for your model."</em></p>
+    </div>
+    <div class="strat-card">
+      <div class="icon">🤔</div>
+      <h4>Stage 2: Consideration</h4>
+      <p>Halfway through the post, add a "Why Professional Repair?" section. Highlight risks of DIY, warranty voiding, cheaper long-term cost.</p>
+    </div>
+    <div class="strat-card">
+      <div class="icon">✅</div>
+      <h4>Stage 3: Decision</h4>
+      <p>At the bottom, present IndiRepair's offer with price, turnaround, guarantee, and a "Book Now" button. Remove friction — WhatsApp button is huge for Indian users.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S3: CONVERSION STRATEGY -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-icon" style="background:#d1fae5;">⚡</div>
+    <div>
+      <div class="sec-num">Section 03</div>
+      <h2>Blog → Service Conversion Strategy</h2>
+    </div>
+  </div>
+
+  <h3>CTA Placement Map</h3>
+  <p>Every blog post needs CTAs at 4 strategic points. Here's exactly where to put them and what to say:</p>
+
+  <ul class="cta-list">
+    <li class="cta-item">
+      <span class="cta-where">Top (200 words)</span>
+      <span><strong>Problem acknowledgment CTA.</strong> Placed right after the intro, before diving into content. Example: <em>"Is your Asus TUF screen cracked or flickering? Skip the research — get a free quote from IndiRepair in 2 minutes. 1-day repair, pick & drop available in Mumbai."</em> — with a WhatsApp button or booking link.</span>
+    </li>
+    <li class="cta-item">
+      <span class="cta-where">Middle (50%)</span>
+      <span><strong>Service bridge section.</strong> After explaining the problem/cost, add: <em>"Rather than hunting for a local shop, IndiRepair offers same-day Asus screen replacement in Mumbai with genuine parts. Cost starts at ₹4,000."</em> — linked to the service page.</span>
+    </li>
+    <li class="cta-item">
+      <span class="cta-where">Bottom</span>
+      <span><strong>Decision CTA box.</strong> Full-width coloured box with heading, bullets (✔ 1-Day Repair ✔ Pick & Drop ✔ Genuine Parts ✔ Warranty), and a bright "Book Repair Now" button + WhatsApp number.</span>
+    </li>
+    <li class="cta-item">
+      <span class="cta-where">Sticky Mobile</span>
+      <span><strong>Floating bottom bar on mobile.</strong> "📞 Book Laptop Repair — Call / WhatsApp" — stays fixed as user scrolls. This alone can increase mobile conversions by 20–40% for local service businesses.</span>
+    </li>
+    <li class="cta-item">
+      <span class="cta-where">Sidebar</span>
+      <span><strong>Service card widget.</strong> Add a sidebar (or after-content card on mobile) with your price table snippet for the relevant service + "Get Exact Quote" button.</span>
+    </li>
+  </ul>
+
+  <h3>CTA Copy — Laptop Repair Specific Examples</h3>
+
+  <div class="diag-grid">
+    <div style="background: var(--purple-light); border-radius: 12px; padding: 16px; border: 1px solid rgba(91,63,248,0.15);">
+      <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">For Screen Replacement Blogs</h4>
+      <ul style="font-size: 13px; color: var(--ink2); padding-left: 16px; line-height: 2;">
+        <li>"Get your Asus TUF screen replaced today — ₹4,000 onwards"</li>
+        <li>"Cracked screen? We fix it while you wait. Book a slot."</li>
+        <li>"Stop struggling with a broken screen. We'll pick it up."</li>
+        <li>"Free diagnosis + 1-day repair. WhatsApp us now."</li>
+      </ul>
+    </div>
+    <div style="background: var(--teal-light); border-radius: 12px; padding: 16px; border: 1px solid rgba(0,184,169,0.2);">
+      <h4 style="font-size: 12px; font-weight: 700; color: #0d9488; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">For Battery Replacement Blogs</h4>
+      <ul style="font-size: 13px; color: var(--ink2); padding-left: 16px; line-height: 2;">
+        <li>"Is your laptop dying in 1 hour? New battery = all-day power."</li>
+        <li>"Battery replacement in 1 day, starting ₹1,200."</li>
+        <li>"Stop carrying your charger everywhere. Book a battery fix."</li>
+        <li>"We use OEM-grade batteries with 3-month warranty."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="diag-grid" style="margin-top: 14px;">
+    <div style="background: var(--amber-light); border-radius: 12px; padding: 16px; border: 1px solid rgba(245,158,11,0.2);">
+      <h4 style="font-size: 12px; font-weight: 700; color: #b45309; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">For Troubleshooting Blogs</h4>
+      <ul style="font-size: 13px; color: var(--ink2); padding-left: 16px; line-height: 2;">
+        <li>"Tried everything? Book a free diagnosis — we find the real issue."</li>
+        <li>"Don't risk your data with trial and error. Let experts fix it."</li>
+        <li>"If the above steps didn't work, it's likely a hardware issue."</li>
+        <li>"Most Mumbai repairs done same-day — no waiting for parts."</li>
+      </ul>
+    </div>
+    <div style="background: var(--rose-light); border-radius: 12px; padding: 16px; border: 1px solid rgba(244,63,94,0.15);">
+      <h4 style="font-size: 12px; font-weight: 700; color: var(--rose); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.8px;">Urgency/Trust Hooks</h4>
+      <ul style="font-size: 13px; color: var(--ink2); padding-left: 16px; line-height: 2;">
+        <li>"Work from home? Can't afford downtime? We come to you."</li>
+        <li>"Trusted by 500+ Mumbai customers (link to reviews)"</li>
+        <li>"All repairs backed by 90-day service guarantee."</li>
+        <li>"Book today — slots fill up fast in Mumbai."</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Problem-Solution Framing Inside Blogs</h3>
+  <p>Add a dedicated section inside every repair/cost blog post called <strong>"Should You Repair or Replace?"</strong> or <strong>"When to Call a Professional."</strong> This creates a natural bridge from informational to transactional:</p>
+  <div class="callout tip">
+    <span class="icon">✍️</span>
+    <div><strong>Sample Section (add inside blog post)</strong><br>
+    <em>"If your Asus TUF screen shows lines, has dead pixels, or won't turn on at all — these are hardware failures that software can't fix. DIY replacement is risky: a single wrong step can damage the display cable, motherboard connector, or your LCD itself. At IndiRepair, our technicians replace Asus TUF screens in under 3 hours using genuine panels. Cost: ₹4,000–₹12,000 depending on your exact model. <a href="/asus-laptop-screen-replacement/">Check pricing for your model →</a>"</em>
+    </div>
+  </div>
+</div>
+
+<!-- S4: BLOG STRUCTURE -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3c7;">📝</div>
+    <div>
+      <div class="sec-num">Section 04</div>
+      <h2>High-Converting Blog Post Structure Template</h2>
+    </div>
+  </div>
+
+  <p>Use this template for all laptop repair blogs. It ranks well AND systematically moves readers toward a booking.</p>
+
+  <div class="blog-template">
+    <div class="bt-row bt-highlight">
+      <div class="bt-label">Title</div>
+      <div class="bt-content"><strong>[Problem/Brand/Model] [Repair Type] Cost in India – [Year] Guide</strong><br><span style="font-size:12px;color:var(--ink3);">Example: "Asus TUF A15 Screen Replacement Cost in India – 2026 Guide"</span></div>
+    </div>
+    <div class="bt-row">
+      <div class="bt-label">Intro (150w)</div>
+      <div class="bt-content">State the problem the reader is facing. Confirm you'll answer their exact question. Hint at professional solution. <strong>Embed CTA #1 here</strong> (WhatsApp button or "Get a free quote").</div>
+    </div>
+    <div class="bt-row bt-highlight">
+      <div class="bt-label">Quick Answer</div>
+      <div class="bt-content"><strong>Featured snippet bait:</strong> Give the direct answer immediately (e.g., "The cost ranges from ₹4,000–₹12,000 depending on model"). Use an H2. This boosts rankings AND gives value before the pitch.</div>
+    </div>
+    <div class="bt-row">
+      <div class="bt-label">Why It Varies</div>
+      <div class="bt-content">Explain the 3–4 factors that affect price (screen size, refresh rate, OEM vs compatible). Builds authority. Use a price table with your service linked for each brand tier.</div>
+    </div>
+    <div class="bt-row bt-highlight">
+      <div class="bt-label">DIY vs Pro Section</div>
+      <div class="bt-content"><strong>"Can I replace the screen myself?"</strong> — Acknowledge DIY interest, give honest assessment, list the risks. Naturally leads to: <em>"For most users, professional repair is safer, faster, and not much more expensive."</em> <strong>Embed CTA #2 here</strong> — link to service page with anchor text.</div>
+    </div>
+    <div class="bt-row">
+      <div class="bt-label">Warning Signs</div>
+      <div class="bt-content">"Signs your [screen/battery/keyboard] needs replacement now" — list 5–6 bullet points. These are high-intent signals. User reading this section = likely ready to book.</div>
+    </div>
+    <div class="bt-row bt-highlight">
+      <div class="bt-label">IndiRepair Section</div>
+      <div class="bt-content"><strong>Dedicated H2: "Get [Repair Type] in Mumbai – IndiRepair"</strong><br>
+      ✔ Price range with link<br>✔ Turnaround: 1 day<br>✔ Pick & Drop<br>✔ Warranty<br>✔ WhatsApp booking button<br>This is your conversion section — don't hide it in prose, make it a styled box.</div>
+    </div>
+    <div class="bt-row">
+      <div class="bt-label">FAQ (5–8 Qs)</div>
+      <div class="bt-content">Use FAQ schema. Include: "How long does replacement take?", "Do you offer warranty?", "Do you come to my location?", "What brands do you service?" — All answers point back to your service page.</div>
+    </div>
+    <div class="bt-row bt-highlight">
+      <div class="bt-label">Bottom CTA Box</div>
+      <div class="bt-content"><strong>Full-width styled box</strong> with heading ("Ready to Fix Your Laptop?"), 3–4 trust bullets, and TWO CTAs: "Book Online" + "WhatsApp Us". This is your conversion moment — design it to stand out from the rest of the blog.</div>
+    </div>
+    <div class="bt-row">
+      <div class="bt-label">Related Posts</div>
+      <div class="bt-content">3 related blog posts (cluster content) + 1 service page link. Never let a user exit to Google — give them another page to read.</div>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="icon">⚠️</span>
+    <div><strong>Critical Rule</strong> Never publish a blog post without: (1) at least 2 internal links to a service page, (2) a bottom CTA box, and (3) a WhatsApp button. Make these non-negotiable parts of your publishing checklist.</div>
+  </div>
+</div>
+
+<!-- S5: SERVICE PAGE OPT -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ffedd5;">🛠️</div>
+    <div>
+      <div class="sec-num">Section 05</div>
+      <h2>Service Page Optimization</h2>
+    </div>
+  </div>
+
+  <p>Your service pages (e.g., <code>/laptop-screen-replacement/</code>) are currently thin conversion pages. They have a form, a price table, and some icons — but they don't persuade. Here's how to fix that for the Indian market specifically.</p>
+
+  <h3>Audit of Current Issues & Fixes</h3>
+
+  <div class="audit-row">
+    <div class="audit-icon fix">🔧</div>
+    <div class="audit-body">
+      <h4>Headline is passive — "Looking for Laptop Screen Repair Near Me?"</h4>
+      <p><strong>Fix:</strong> Make it outcome-first. <em>"Get Your Laptop Screen Replaced in 1 Day — Mumbai's Most Trusted Repair Service"</em>. Lead with the benefit and location.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon add">➕</div>
+    <div class="audit-body">
+      <h4>No social proof above the fold</h4>
+      <p><strong>Add:</strong> A review bar immediately under the hero — "★★★★★ 4.8/5 based on 220+ Google reviews" (link to Google Maps). For Indian buyers, this is the single biggest trust signal.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon add">➕</div>
+    <div class="audit-body">
+      <h4>No "How It Works" flow</h4>
+      <p><strong>Add:</strong> A 3-step process: (1) 📞 Book Online / WhatsApp → (2) 🚗 We Pick Up Your Laptop → (3) 💻 Repaired & Delivered Same Day. Reduces anxiety about the process.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon improve">✏️</div>
+    <div class="audit-body">
+      <h4>Price table is good but lacks context</h4>
+      <p><strong>Improve:</strong> Add a note under each price row — "✔ Genuine parts ✔ 90-day warranty ✔ Delivered same day". Also add "Most common repair" badge on the popular option. Indian users are price-sensitive — transparency builds confidence.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon add">➕</div>
+    <div class="audit-body">
+      <h4>No urgency signals</h4>
+      <p><strong>Add:</strong> "Slots are limited — only 8 repairs taken per day for guaranteed 1-day turnaround." Or "Book before 12 PM for same-day repair." Urgency that is believable converts; fake urgency backfires.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon add">➕</div>
+    <div class="audit-body">
+      <h4>No WhatsApp CTA</h4>
+      <p><strong>Add:</strong> A WhatsApp button (green, prominent) on every service page. A huge percentage of Indian users prefer to enquire on WhatsApp before calling. "Chat with us on WhatsApp →" placed next to every form/CTA.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon add">➕</div>
+    <div class="audit-body">
+      <h4>No video or before/after content</h4>
+      <p><strong>Add:</strong> Even a 60-second "How we replace a laptop screen" video (phone camera, real shop footage) increases conversion by 15–30% for local service businesses. Shows expertise and builds trust with Indian consumers who are naturally cautious.</p>
+    </div>
+  </div>
+  <div class="audit-row">
+    <div class="audit-icon fix">🔧</div>
+    <div class="audit-body">
+      <h4>No area-specific landing pages</h4>
+      <p><strong>Fix:</strong> Create pages like "Laptop Repair in Andheri", "Laptop Repair in Bandra", "Laptop Repair in Thane". These rank for "laptop repair near me" queries in specific areas. Link from service page to these sub-pages.</p>
+    </div>
+  </div>
+
+  <h3>Copywriting Upgrades — Indian Market Specific</h3>
+  <div class="strat-grid">
+    <div class="strat-card">
+      <div class="icon">🇮🇳</div>
+      <h4>Price Transparency</h4>
+      <p>Indian consumers compare prices aggressively. Show exact price ranges upfront, not "call for pricing." The current price table is great — keep it. Consider adding "vs. brand service centre cost" for context.</p>
+    </div>
+    <div class="strat-card">
+      <div class="icon">🤝</div>
+      <h4>Trust Signals</h4>
+      <p>Embed Google reviews directly. Show a photo of the repair shop / team. Add "5 years serving Mumbai" or specific numbers. Indian users trust local familiarity.</p>
+    </div>
+    <div class="strat-card">
+      <div class="icon">⚡</div>
+      <h4>Speed Promise</h4>
+      <p>"1-Day Repair" is your strongest differentiator. Make it more specific: "Most repairs done in 2–4 hours." Specificity builds more trust than round numbers.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S6: INTERNAL LINKING -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ede9fe;">🔗</div>
+    <div>
+      <div class="sec-num">Section 06</div>
+      <h2>Internal Linking System (Scalable for 20–50 Posts)</h2>
+    </div>
+  </div>
+
+  <h3>Pillar-Cluster Architecture</h3>
+  <p>Organize your content into 5 pillar topics. Each pillar page is a service page. Each cluster post is a blog article that links to the pillar.</p>
+
+  <div class="pillar-box">
+    <h4>PILLAR 1 → /laptop-screen-replacement/ (Pillar Page)</h4>
+    <div class="pillar-row">
+      <div class="pillar-center">Screen Pillar</div>
+      <div class="pillar-clusters">
+        <span class="pillar-cluster-tag">Asus TUF screen cost</span>
+        <span class="pillar-cluster-tag">Asus ROG screen cost</span>
+        <span class="pillar-cluster-tag">Dell screen repair guide</span>
+        <span class="pillar-cluster-tag">HP screen flickering fix</span>
+        <span class="pillar-cluster-tag">Laptop black screen causes</span>
+        <span class="pillar-cluster-tag">Broken screen vs repair</span>
+      </div>
+    </div>
+    <h4 style="margin-top: 12px;">PILLAR 2 → /laptop-battery-replacement/ (Pillar Page)</h4>
+    <div class="pillar-row">
+      <div class="pillar-center">Battery Pillar</div>
+      <div class="pillar-clusters">
+        <span class="pillar-cluster-tag">Laptop battery draining fast</span>
+        <span class="pillar-cluster-tag">HP battery replacement cost</span>
+        <span class="pillar-cluster-tag">Laptop battery lifespan tips</span>
+        <span class="pillar-cluster-tag">Swollen battery signs</span>
+      </div>
+    </div>
+    <h4 style="margin-top: 12px;">PILLAR 3 → /laptop-motherboard-repair/ (Pillar Page)</h4>
+    <div class="pillar-row">
+      <div class="pillar-center">Motherboard Pillar</div>
+      <div class="pillar-clusters">
+        <span class="pillar-cluster-tag">Laptop not turning on</span>
+        <span class="pillar-cluster-tag">Motherboard repair cost India</span>
+        <span class="pillar-cluster-tag">Laptop overheating causes</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Linking Rules</h3>
+  <div class="link-rule"><strong>Frequency:</strong> Every blog post must have a minimum of 2–3 internal links. At least 1 must go to the most relevant service page. Max 5 internal links per post to keep link equity concentrated.</div>
+  <div class="link-rule"><strong>Position:</strong> Place one link in the top 30% of the post (early CTA area), one in the middle (DIY vs Pro section), and one at the bottom (CTA box). Never clump all links together.</div>
+  <div class="link-rule"><strong>Anchor Text:</strong> Use descriptive, keyword-rich anchor text. Never "click here." See examples below.</div>
+  <div class="link-rule"><strong>Cluster to Pillar:</strong> Every cluster blog links to its pillar service page. Pillar pages can optionally link to 2–3 top cluster posts for topic depth.</div>
+
+  <h3>Anchor Text Examples</h3>
+  <div class="anchor-grid">
+    <div class="anchor-card">
+      <h4>🚫 Bad Anchor Text</h4>
+      <div class="anchor-example" style="color: var(--rose); text-decoration-color: var(--rose);">
+        click here<br>
+        learn more<br>
+        this link<br>
+        our website<br>
+        here
+      </div>
+    </div>
+    <div class="anchor-card">
+      <h4>✅ Good Anchor Text</h4>
+      <div class="anchor-example">
+        laptop screen replacement in Mumbai<br>
+        Asus battery replacement service<br>
+        professional motherboard repair<br>
+        same-day laptop repair near me<br>
+        IndiRepair screen replacement pricing
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <span class="icon">💡</span>
+    <div><strong>Pro Tip — Silo Linking:</strong> Asus-related blog posts should link to Asus-specific service pages (<code>/asus-laptop-screen-replacement/</code>), not just the generic screen page. This passes more topical relevance and boosts brand-model ranking.</div>
+  </div>
+</div>
+
+<!-- S7: FUNNEL -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-icon" style="background:#d1fae5;">🔀</div>
+    <div>
+      <div class="sec-num">Section 07</div>
+      <h2>Conversion Funnel Strategy</h2>
+    </div>
+  </div>
+
+  <div class="funnel">
+    <div class="funnel-step s1">
+      <div class="funnel-num">1</div>
+      <div class="funnel-body">
+        <h4>Blog Post (Traffic Entry Point)</h4>
+        <p>User finds "Asus TUF screen cost" blog via Google. Intent: informational. Your job: answer their question AND plant the seed. CTA: "Get a free quote for your specific model."</p>
+      </div>
+    </div>
+    <div class="funnel-step s2">
+      <div class="funnel-num">2</div>
+      <div class="funnel-body">
+        <h4>Consideration Page (NEW — Recommended)</h4>
+        <p>Create intermediate pages like <strong>"Laptop Screen Repair: Cost Guide for Mumbai"</strong> or <strong>"Repair vs Replace Calculator."</strong> These sit between informational and transactional intent and capture users who aren't quite ready to book. Link from blog → cost guide → service page.</p>
+      </div>
+    </div>
+    <div class="funnel-step s3">
+      <div class="funnel-num">3</div>
+      <div class="funnel-body">
+        <h4>Service Page (Conversion Page)</h4>
+        <p>User arrives pre-warmed from blog/cost guide. Service page now has: social proof, price clarity, how-it-works, urgency, and 2 CTA options (form + WhatsApp). Conversion rate should be 15–30% for this audience.</p>
+      </div>
+    </div>
+    <div class="funnel-step s4">
+      <div class="funnel-num">4</div>
+      <div class="funnel-body">
+        <h4>Lead → Booked → Repeat Customer</h4>
+        <p>Post-booking: send WhatsApp confirmation. Post-repair: follow up with Google review request. Happy customers write reviews that fuel more blog trust. Closed loop.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Intermediate Pages to Build (Priority Order)</h3>
+  <div class="diag-grid">
+    <div class="strat-card">
+      <div class="icon">💰</div>
+      <h4>Laptop Repair Cost Guide Mumbai</h4>
+      <p>Comprehensive pricing for all repair types. High search volume, high intent. Links to every service page. Rank for "laptop repair cost Mumbai."</p>
+    </div>
+    <div class="strat-card">
+      <div class="icon">🆚</div>
+      <h4>Repair vs Replace Decision Guide</h4>
+      <p>Interactive tool or article: "If your laptop is over 5 years old and repair cost is >50% of replacement cost..." — educates and qualifies the buyer.</p>
+    </div>
+    <div class="strat-card">
+      <div class="icon">🏆</div>
+      <h4>IndiRepair Reviews & Trust Page</h4>
+      <p>Embed Google reviews, show before/after photos, technician profiles. Captures "IndiRepair reviews" navigational searches. Strong conversion booster.</p>
+    </div>
+  </div>
+</div>
+
+<!-- S8: METRICS -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3c7;">📊</div>
+    <div>
+      <div class="sec-num">Section 08</div>
+      <h2>Metrics & Tracking Setup</h2>
+    </div>
+  </div>
+
+  <h3>What to Track in Google Analytics 4</h3>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-icon">📄</div>
+      <h4>Blog → Service Page Flow</h4>
+      <p>Set up a funnel: Blog pages → Service pages → Form submission. Track drop-off at each step. This is your core conversion diagnostic.</p>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🎯</div>
+      <h4>CTA Click Events</h4>
+      <p>Tag every CTA button (top, middle, bottom, sidebar, sticky). See which placement drives the most service page visits. Optimize based on data.</p>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📤</div>
+      <h4>Form Submissions</h4>
+      <p>Track as a Conversion in GA4. Separate blog-originated leads from direct service page leads. Know your blog's revenue attribution.</p>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">📱</div>
+      <h4>WhatsApp Clicks</h4>
+      <p>Track "wa.me" link clicks as events. WhatsApp is often the primary lead channel for Indian users — don't let it go unmeasured.</p>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">⏱️</div>
+      <h4>Scroll Depth on Blogs</h4>
+      <p>Track 25%, 50%, 75%, 90% scroll milestones. Know if users reach your mid and bottom CTAs. If 80% drop at 50% scroll, fix the middle section.</p>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon">🔄</div>
+      <h4>Blog-Assisted Conversions</h4>
+      <p>In GA4, use multi-touch attribution to see how many leads had a blog post in their journey (even if they converted on a service page later).</p>
+    </div>
+  </div>
+
+  <h3>Google Search Console KPIs</h3>
+  <ul style="margin-top: 8px;">
+    <li><strong>CTR for service pages</strong> — if impressions are high but CTR is low, fix your meta titles and descriptions</li>
+    <li><strong>Average position for transactional keywords</strong> — "laptop repair Mumbai", "screen replacement near me"</li>
+    <li><strong>Pages with impressions but zero clicks</strong> — likely service pages that aren't ranking. These need content and backlink attention.</li>
+    <li><strong>Blog keywords entering from position 11–20</strong> — low-hanging fruit: optimize these posts for quick ranking jumps</li>
+  </ul>
+
+  <div class="callout tip">
+    <span class="icon">📈</span>
+    <div><strong>The One Metric That Matters Most:</strong> Blog-to-Lead Conversion Rate. Set up a custom report in GA4: Sessions that started on a /blog/ URL and ended in a form submission or WhatsApp click. Target: 1.5–3% for this audience. If it's below 0.5%, your CTAs aren't working. If it's above 3%, you're doing great — scale content.</div>
+  </div>
+</div>
+
+<!-- S9: ROADMAP -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-icon" style="background:#d1fae5;">🗓️</div>
+    <div>
+      <div class="sec-num">Section 09</div>
+      <h2>30-Day Execution Roadmap</h2>
+    </div>
+  </div>
+
+  <p>Week-by-week plan prioritized by impact-to-effort ratio. Start with changes that affect existing traffic immediately.</p>
+
+  <div class="roadmap">
+
+    <div class="week-card w1">
+      <div class="week-header">
+        <h3>Week 1 — Quick Wins on Existing Content</h3>
+        <div class="week-focus">Highest ROI: modify what's already ranking</div>
+      </div>
+      <div class="week-tasks">
+        <div class="week-task"><span class="priority high">HIGH</span>Add bottom CTA box to your top 5 blog posts (the ones with most traffic in Search Console). Takes 30 min per post — huge immediate impact.</div>
+        <div class="week-task"><span class="priority high">HIGH</span>Add a sticky mobile "Book Repair / WhatsApp" bar to all blog pages. One-time WordPress plugin or CSS fix — affects all future blog visitors.</div>
+        <div class="week-task"><span class="priority high">HIGH</span>Add 2 internal links from each of your top 10 blogs to the most relevant service page. Use the anchor text examples from Section 6.</div>
+        <div class="week-task"><span class="priority med">MED</span>Add WhatsApp click-to-chat button to all service pages. Use wa.me link. Track as a GA4 event.</div>
+        <div class="week-task"><span class="priority med">MED</span>Set up GA4 conversion tracking: form submissions, WhatsApp clicks, and CTA button clicks.</div>
+      </div>
+    </div>
+
+    <div class="week-card w2">
+      <div class="week-header">
+        <h3>Week 2 — Service Page Overhaul</h3>
+        <div class="week-focus">Improve conversion rate of landing pages</div>
+      </div>
+      <div class="week-tasks">
+        <div class="week-task"><span class="priority high">HIGH</span>Rewrite headline on all service pages — outcome-first, location-specific. E.g., "Same-Day Laptop Screen Replacement in Mumbai — Genuine Parts, 90-Day Warranty."</div>
+        <div class="week-task"><span class="priority high">HIGH</span>Add Google review star rating bar below each service page hero. Embed or screenshot 3–5 real reviews with customer name and date.</div>
+        <div class="week-task"><span class="priority high">HIGH</span>Add "How It Works" 3-step section to all service pages (Book → Pickup → Repair & Return).</div>
+        <div class="week-task"><span class="priority med">MED</span>Add FAQ section with schema markup to the top 3 service pages. 5–7 questions per page.</div>
+        <div class="week-task"><span class="priority med">MED</span>Add urgency signal: "Limited slots available — book before 12 PM for same-day repair."</div>
+      </div>
+    </div>
+
+    <div class="week-card w3">
+      <div class="week-header">
+        <h3>Week 3 — New Content for Funnel Gaps</h3>
+        <div class="week-focus">Build consideration-stage pages</div>
+      </div>
+      <div class="week-tasks">
+        <div class="week-task"><span class="priority high">HIGH</span>Create "Laptop Repair Cost in Mumbai – Complete Guide 2026" — a pillar-style page linking to all services. Target high-volume, mid-funnel query.</div>
+        <div class="week-task"><span class="priority high">HIGH</span>Update your existing cost blogs (Asus TUF, ROG, Zenbook) to include the IndiRepair service section (H2 + price + WhatsApp CTA + link to Asus service page).</div>
+        <div class="week-task"><span class="priority med">MED</span>Create area-specific landing pages: "Laptop Repair in Andheri" and "Laptop Repair in Bandra" — 400 words + service list + local signals.</div>
+        <div class="week-task"><span class="priority med">MED</span>Record a 60-second shop walkthrough video. Embed on homepage and main service page. No production needed — phone camera works.</div>
+      </div>
+    </div>
+
+    <div class="week-card w4">
+      <div class="week-header">
+        <h3>Week 4 — Measure, Iterate, and Scale</h3>
+        <div class="week-focus">Data-driven optimization and content pipeline</div>
+      </div>
+      <div class="week-tasks">
+        <div class="week-task"><span class="priority high">HIGH</span>Review GA4 data: which blogs drove the most service page visits? Which CTAs got clicks? Double down on what worked — apply those CTA placements to all other posts.</div>
+        <div class="week-task"><span class="priority high">HIGH</span>Use Search Console to identify blog posts in position 11–20 for their target keyword. Add 300 more words + FAQ schema to those posts to push them to page 1.</div>
+        <div class="week-task"><span class="priority med">MED</span>Publish 2 new blogs using the conversion-optimized template from Section 4. Target: brand-model-specific queries with no existing blog coverage.</div>
+        <div class="week-task"><span class="priority med">MED</span>Set up a simple post-repair WhatsApp follow-up: "Hi [Name], your laptop is ready! If you're happy with the repair, we'd love a Google review — [link]." This compounds trust signals over time.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout info">
+    <span class="icon">🎯</span>
+    <div><strong>Expected Outcome After 30 Days:</strong> If all Week 1 changes are implemented, you should see a 2–4× increase in blog-to-service-page flow within 2 weeks. Blog-originated leads may take 4–8 weeks to compound as internal links mature in Google's index. Service page conversion rate should improve 20–40% after the Week 2 overhaul.</div>
+  </div>
+</div>
+
+<div class="footer">
+  <p style="font-family: 'Sora', sans-serif; font-weight: 700; color: var(--ink); font-size: 14px;">IndiRepair SEO & CRO Strategy Report</p>
+  <p>Prepared for indirepair.in · April 2026 · Mumbai, India</p>
+  <p style="margin-top: 8px; font-size: 11px;">All recommendations are based on direct website analysis, Indian market research, and local service business conversion patterns.</p>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
